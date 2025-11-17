@@ -3,21 +3,20 @@ name = "haystackdb"
 version = "0.1.0"
 edition = "2021"
 
-[build]
-target = "x86_64-unknown-linux-gnu"
-flags = ["-C", "target-cpu=native"]
-
 [dependencies]
-warp = "0.3"
+axum = "0.7"
 tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
 serde = { version = "1.0", features = ["derive"] }
 rayon = "1.10.0"
 uuid = { version = "1.8.0", features = ["v4", "serde"] }
 memmap = "0.7.0"
-log = "0.4.14"
+tracing = "0.1"
 fs2 = "0.4.0"
-env_logger = "0.11.3"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 serde_json = "1.0.68"
+parking_lot = "0.12"
 
 [profile.release]
 opt-level = 3
